@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | The Coca-Cola Company</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #F40009;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #F40009;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #F40009 0%, #B80000 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #1a1a1a;
+        }
+
+        .section-title span {
+            color: #F40009;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: #F40009;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Product Categories */
+        .categories {
+            background-color: #f9f9f9;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .category-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .category-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .category-item h4 {
+            font-size: 18px;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .category-item p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Quality Section */
+        .quality-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .quality-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .quality-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .quality-text p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .quality-list {
+            list-style: none;
+        }
+
+        .quality-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+
+        .quality-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #F40009;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: #F40009;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #F40009;
+        }
+
+        .footer-col p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .products-grid,
+            .category-grid,
+            .quality-section,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Coca-Cola</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Our Products</a></li>
+                    <li><a href="about.html">Company Profile</a></li>
+                    <li><a href="rd.html">R&D</a></li>
+                    <li><a href="service.html">After-sale Service</a></li>
+                    <li><a href="news.html">News & Events</a></li>
+                    <li><a href="careers.html">Join Us</a></li>
+                    <li><a href="team.html">Our Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>Our Products</h1>
+        <p>Discover our diverse portfolio of refreshing beverages loved worldwide</p>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Featured <span>Products</span></h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="images/products.jpg" alt="Coca-Cola Classic">
+                    <div class="product-info">
+                        <span class="product-tag">Classic</span>
+                        <h4>Coca-Cola Original</h4>
+                        <p>The iconic taste that started it all in 1886. Perfectly balanced flavors that refresh the world.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/coke-glass.jpg" alt="Coca-Cola Zero Sugar">
+                    <div class="product-info">
+                        <span class="product-tag">Zero Sugar</span>
+                        <h4>Coca-Cola Zero Sugar</h4>
+                        <p>All the great taste of Coca-Cola with zero sugar and zero calories. The perfect guilt-free refreshment.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/production.jpg" alt="Diet Coke">
+                    <div class="product-info">
+                        <span class="product-tag">Diet</span>
+                        <h4>Diet Coke</h4>
+                        <p>A lighter version with the same great Coca-Cola taste. First introduced in 1982 and loved ever since.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/factory-worker.jpg" alt="Sprite">
+                    <div class="product-info">
+                        <span class="product-tag">Lemon-Lime</span>
+                        <h4>Sprite</h4>
+                        <p>Crisp, clean, and refreshing lemon-lime soda. The perfect companion for any occasion.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/event.jpg" alt="Fanta">
+                    <div class="product-info">
+                        <span class="product-tag">Fruit Flavor</span>
+                        <h4>Fanta</h4>
+                        <p>Bold, fruity flavors that bring fun and excitement. Available in multiple delicious varieties.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/rnd-lab.jpg" alt="Minute Maid">
+                    <div class="product-info">
+                        <span class="product-tag">Juice</span>
+                        <h4>Minute Maid</h4>
+                        <p>Premium juices made from the finest fruits. Nourishing and delicious for the whole family.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Product <span>Categories</span></h2>
+            <div class="category-grid">
+                <div class="category-item">
+                    <div class="category-icon">🥤</div>
+                    <h4>Sparkling Soft Drinks</h4>
+                    <p>Our iconic carbonated beverages including Coca-Cola, Sprite, and Fanta</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">💧</div>
+                    <h4>Water & Hydration</h4>
+                    <p>Pure drinking water and enhanced water products for healthy hydration</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">🍊</div>
+                    <h4>Juices & Dairy</h4>
+                    <p>100% fruit juices, juice drinks, and dairy-based beverages</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">⚡</div>
+                    <h4>Sports & Energy</h4>
+                    <p>Sports drinks and energy beverages for active lifestyles</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">☕</div>
+                    <h4>Coffee & Tea</h4>
+                    <p>Ready-to-drink coffee and tea beverages for every moment</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">Plant</div>
+                    <h4>Plant-Based</h4>
+                    <p>Innovative plant-based beverages for the future of refreshment</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">🍹</div>
+                    <h4>Premium Mixers</h4>
+                    <p>Premium mixers crafted for the perfect cocktail experience</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">🎯</div>
+                    <h4>Specialty Drinks</h4>
+                    <p>Unique and specialty beverages for specific market needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="quality-section">
+                <div class="quality-image">
+                    <img src="images/production.jpg" alt="Quality Production">
+                </div>
+                <div class="quality-text">
+                    <h3>Quality You Can Trust</h3>
+                    <p>Every Coca-Cola product undergoes rigorous quality control to ensure the highest standards. From ingredient sourcing to final packaging, we maintain excellence at every step.</p>
+                    <ul class="quality-list">
+                        <li>Premium quality ingredients sourced globally</li>
+                        <li>State-of-the-art manufacturing facilities</li>
+                        <li>Strict quality control at every stage</li>
+                        <li>Continuous innovation and improvement</li>
+                        <li>Compliance with international food safety standards</li>
+                        <li>Sustainable packaging initiatives</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>About Coca-Cola</h4>
+                <p>The Coca-Cola Company is a total beverage company with products sold in more than 200 countries and territories. Our purpose is to refresh the world and make a difference.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="news.html">News</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="service.html">Customer Service</a></li>
+                    <li><a href="service.html">FAQ</a></li>
+                    <li><a href="service.html">Contact Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 The Coca-Cola Company. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

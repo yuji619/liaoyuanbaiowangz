@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Events | The Coca-Cola Company</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; }
+        header { background-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 28px; font-weight: bold; color: #F40009; text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { text-decoration: none; color: #333; font-weight: 500; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: #F40009; }
+        .page-header { background: linear-gradient(135deg, #F40009 0%, #B80000 100%); color: white; padding: 100px 20px; text-align: center; }
+        .page-header h1 { font-size: 48px; margin-bottom: 15px; }
+        .page-header p { font-size: 20px; opacity: 0.9; }
+        section { padding: 80px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 36px; margin-bottom: 50px; color: #1a1a1a; }
+        .section-title span { color: #F40009; }
+        .featured-news { margin-bottom: 60px; }
+        .featured-article { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .featured-image img { width: 100%; height: 100%; object-fit: cover; }
+        .featured-content { padding: 40px; }
+        .news-category { display: inline-block; padding: 5px 15px; background-color: #F40009; color: white; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 15px; }
+        .news-date { color: #999; font-size: 14px; margin-bottom: 15px; }
+        .featured-content h3 { font-size: 28px; margin-bottom: 20px; color: #1a1a1a; }
+        .featured-content p { color: #666; margin-bottom: 25px; }
+        .btn-red { display: inline-block; padding: 12px 30px; background-color: #F40009; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 14px; transition: transform 0.3s; }
+        .btn-red:hover { transform: translateY(-2px); }
+        .news-grid-section { background-color: #f9f9f9; }
+        .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .news-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .news-card:hover { transform: translateY(-10px); }
+        .news-card img { width: 100%; height: 200px; object-fit: cover; }
+        .news-card-content { padding: 25px; }
+        .news-card .news-category { margin-bottom: 10px; }
+        .news-card .news-date { margin-bottom: 10px; }
+        .news-card h4 { font-size: 18px; margin-bottom: 12px; color: #1a1a1a; }
+        .news-card p { color: #666; font-size: 14px; }
+        .events-section { }
+        .events-list { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .event-item { background: white; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); display: flex; gap: 25px; align-items: flex-start; }
+        .event-date { flex-shrink: 0; width: 80px; text-align: center; background: linear-gradient(135deg, #F40009 0%, #B80000 100%); color: white; padding: 15px; border-radius: 10px; }
+        .event-day { font-size: 32px; font-weight: bold; }
+        .event-month { font-size: 14px; text-transform: uppercase; }
+        .event-details h4 { font-size: 20px; margin-bottom: 10px; color: #1a1a1a; }
+        .event-details p { color: #666; font-size: 14px; margin-bottom: 8px; }
+        .event-location { color: #F40009; font-size: 13px; font-weight: bold; }
+        .press-section { background-color: #1a1a1a; color: white; }
+        .press-section .section-title { color: white; }
+        .press-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .press-item { padding: 30px; background: #333; border-radius: 10px; }
+        .press-icon { font-size: 40px; margin-bottom: 15px; }
+        .press-item h4 { font-size: 18px; margin-bottom: 10px; color: #F40009; }
+        .press-item p { color: #aaa; font-size: 14px; }
+        footer { background-color: #1a1a1a; color: white; padding: 60px 20px 30px; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 18px; margin-bottom: 25px; color: #F40009; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #aaa; text-decoration: none; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: #F40009; }
+        .footer-col p { color: #aaa; font-size: 14px; line-height: 1.8; }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 30px; border-top: 1px solid #333; text-align: center; color: #666; font-size: 14px; }
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 32px; }
+            .featured-article, .news-grid, .events-list, .press-grid, .footer-grid { grid-template-columns: 1fr; }
+            nav ul { gap: 15px; font-size: 14px; }
+            .section-title { font-size: 28px; }
+            .event-item { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Coca-Cola</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="about.html">Company Profile</a></li>
+                    <li><a href="rd.html">R&D</a></li>
+                    <li><a href="service.html">After-sale Service</a></li>
+                    <li><a href="news.html" class="active">News & Events</a></li>
+                    <li><a href="careers.html">Join Us</a></li>
+                    <li><a href="team.html">Our Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>News & Events</h1>
+        <p>Stay updated with the latest from The Coca-Cola Company</p>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Featured <span>Story</span></h2>
+            <div class="featured-article">
+                <div class="featured-image">
+                    <img src="images/event.jpg" alt="Summer Campaign">
+                </div>
+                <div class="featured-content">
+                    <span class="news-category">Marketing</span>
+                    <div class="news-date">June 15, 2024</div>
+                    <h3>Coca-Cola Launches Global Summer Campaign "Real Magic"</h3>
+                    <p>Coca-Cola unveils its biggest summer campaign yet, bringing people together through shared moments of refreshment. The "Real Magic" campaign celebrates the simple pleasures of life and the connections that make them special.</p>
+                    <p>Featuring diverse stories from around the world, the campaign highlights how Coca-Cola has been a part of meaningful moments for over 138 years. The campaign includes TV commercials, social media activations, and experiential events across 100+ markets.</p>
+                    <a href="#" class="btn-red">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-grid-section">
+        <div class="container">
+            <h2 class="section-title">Latest <span>News</span></h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="images/rnd-lab.jpg" alt="Innovation Center">
+                    <div class="news-card-content">
+                        <span class="news-category">Innovation</span>
+                        <div class="news-date">May 28, 2024</div>
+                        <h4>New Global Innovation Center Opens in Shanghai</h4>
+                        <p>Our state-of-the-art research facility is now operational, accelerating our beverage innovation pipeline for the Asia Pacific region.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <img src="images/production.jpg" alt="Sustainable Packaging">
+                    <div class="news-card-content">
+                        <span class="news-category">Sustainability</span>
+                        <div class="news-date">May 10, 2024</div>
+                        <h4>100% Recyclable Packaging Milestone Reached</h4>
+                        <p>We've achieved 100% recyclable packaging in 30+ markets, moving closer to our World Without Waste vision for 2030.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <img src="images/headquarters.jpg" alt="Earnings Report">
+                    <div class="news-card-content">
+                        <span class="news-category">Financial</span>
+                        <div class="news-date">April 25, 2024</div>
+                        <h4>Strong Q1 2024 Earnings Report</h4>
+                        <p>Coca-Cola reports strong first quarter results with 6% organic revenue growth, driven by innovation and market expansion.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <img src="images/factory-worker.jpg" alt="Community Program">
+                    <div class="news-card-content">
+                        <span class="news-category">Community</span>
+                        <div class="news-date">April 15, 2024</div>
+                        <h4>Clean Water Initiative Reaches 5 Million People</h4>
+                        <p>Our water stewardship programs have now provided clean water access to 5 million people across 40 countries worldwide.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <img src="images/products.jpg" alt="New Product">
+                    <div class="news-card-content">
+                        <span class="news-category">Products</span>
+                        <div class="news-date">March 20, 2024</div>
+                        <h4>Coca-Cola Introduces New Flavor Collection</h4>
+                        <p>Three new limited-edition flavors launch this spring, inspired by global tastes and consumer preferences.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <img src="images/employee.jpg" alt="Awards">
+                    <div class="news-card-content">
+                        <span class="news-category">Awards</span>
+                        <div class="news-date">March 5, 2024</div>
+                        <h4>Coca-Cola Named Top Employer 2024</h4>
+                        <p>Recognized as one of the world's best employers for workplace culture, diversity, and employee development programs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Upcoming <span>Events</span></h2>
+            <div class="events-list">
+                <div class="event-item">
+                    <div class="event-date">
+                        <div class="event-day">15</div>
+                        <div class="event-month">Jul</div>
+                    </div>
+                    <div class="event-details">
+                        <h4>Annual Shareholders Meeting</h4>
+                        <p>Join us for our annual shareholders meeting to review the past year's performance and future strategy.</p>
+                        <div class="event-location">📍 Atlanta, Georgia, USA</div>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">
+                        <div class="event-day">22</div>
+                        <div class="event-month">Jul</div>
+                    </div>
+                    <div class="event-details">
+                        <h4>Global Sustainability Summit</h4>
+                        <p>A virtual summit featuring industry leaders discussing the future of sustainable packaging and circular economy.</p>
+                        <div class="event-location">📍 Virtual Event</div>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">
+                        <div class="event-day">05</div>
+                        <div class="event-month">Aug</div>
+                    </div>
+                    <div class="event-details">
+                        <h4>New Product Launch Event</h4>
+                        <p>Be the first to experience our latest innovation at this exclusive product launch event.</p>
+                        <div class="event-location">📍 New York City, USA</div>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">
+                        <div class="event-day">18</div>
+                        <div class="event-month">Aug</div>
+                    </div>
+                    <div class="event-details">
+                        <h4>Coca-Cola Taste Festival</h4>
+                        <p>Celebrate the flavors of summer with food, music, and exclusive Coca-Cola experiences.</p>
+                        <div class="event-location">📍 London, United Kingdom</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="press-section">
+        <div class="container">
+            <h2 class="section-title">Press <span>Resources</span></h2>
+            <div class="press-grid">
+                <div class="press-item">
+                    <div class="press-icon">📰</div>
+                    <h4>Press Releases</h4>
+                    <p>Access our latest press releases and official announcements</p>
+                </div>
+                <div class="press-item">
+                    <div class="press-icon">🖼️</div>
+                    <h4>Media Kit</h4>
+                    <p>Download high-resolution images and brand assets</p>
+                </div>
+                <div class="press-item">
+                    <div class="press-icon">📊</div>
+                    <h4>Financial Reports</h4>
+                    <p>View quarterly and annual financial reports</p>
+                </div>
+                <div class="press-item">
+                    <div class="press-icon">📧</div>
+                    <h4>Press Inquiries</h4>
+                    <p>Contact our media relations team for interviews</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>About Coca-Cola</h4>
+                <p>The Coca-Cola Company is a total beverage company with products sold in more than 200 countries and territories. Our purpose is to refresh the world and make a difference.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="news.html">News</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="service.html">Customer Service</a></li>
+                    <li><a href="service.html">FAQ</a></li>
+                    <li><a href="service.html">Contact Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 The Coca-Cola Company. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

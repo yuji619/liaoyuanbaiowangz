@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Coca-Cola Company | Refreshing the World</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #F40009;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #F40009;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(135deg, #F40009 0%, #B80000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/coke-glass.jpg') center/cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: white;
+            color: #F40009;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 50px;
+            color: #1a1a1a;
+        }
+
+        .section-title span {
+            color: #F40009;
+        }
+
+        /* About Preview */
+        .about-preview {
+            background-color: #f9f9f9;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .btn-red {
+            background-color: #F40009;
+            color: white;
+        }
+
+        /* Products Preview */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Features */
+        .features {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            color: white;
+        }
+
+        .features .section-title {
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item {
+            padding: 30px;
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #F40009;
+        }
+
+        .feature-item h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .feature-item p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* News Preview */
+        .news-preview {
+            background-color: #f9f9f9;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-date {
+            color: #F40009;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .news-content h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .news-content p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: #F40009;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #F40009;
+        }
+
+        .footer-col p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .about-grid,
+            .products-grid,
+            .features-grid,
+            .news-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Coca-Cola</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="about.html">Company Profile</a></li>
+                    <li><a href="rd.html">R&D</a></li>
+                    <li><a href="service.html">After-sale Service</a></li>
+                    <li><a href="news.html">News & Events</a></li>
+                    <li><a href="careers.html">Join Us</a></li>
+                    <li><a href="team.html">Our Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Refreshing the World, One Sip at a Time</h1>
+            <p>Discover the taste that brings people together across 200+ countries around the globe.</p>
+            <a href="products.html" class="btn">Explore Our Products</a>
+        </div>
+    </section>
+
+    <section class="about-preview">
+        <div class="container">
+            <h2 class="section-title">About <span>Coca-Cola</span></h2>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="images/headquarters.jpg" alt="Coca-Cola Headquarters">
+                </div>
+                <div class="about-text">
+                    <h3>A Global Beverage Leader Since 1886</h3>
+                    <p>The Coca-Cola Company is a total beverage company with products sold in more than 200 countries and territories. Our company's purpose is to refresh the world and make a difference.</p>
+                    <p>Our portfolio of brands includes Coca-Cola, Sprite, Fanta, and many more. We strive to positively impact people's lives, communities, and the planet through sustainable business practices.</p>
+                    <a href="about.html" class="btn btn-red">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Our <span>Products</span></h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="images/products.jpg" alt="Coca-Cola Products">
+                    <div class="product-info">
+                        <h4>Coca-Cola Classic</h4>
+                        <p>The original taste that started it all. Enjoy the refreshing, classic flavor loved by millions worldwide.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/coke-glass.jpg" alt="Coca-Cola with Ice">
+                    <div class="product-info">
+                        <h4>Coca-Cola Zero Sugar</h4>
+                        <p>All the great taste of Coca-Cola with zero sugar and zero calories. Perfect for those watching their sugar intake.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/production.jpg" alt="Coca-Cola Production">
+                    <div class="product-info">
+                        <h4>Wide Variety</h4>
+                        <p>From sparkling soft drinks to water, sports drinks, and juices - we have something for every occasion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose <span>Coca-Cola</span></h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🌍</div>
+                    <h4>Global Presence</h4>
+                    <p>Available in 200+ countries and territories worldwide</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔬</div>
+                    <h4>Innovation</h4>
+                    <p>Continuous R&D for better products and packaging</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌱</div>
+                    <h4>Sustainability</h4>
+                    <p>Committed to a world without waste and water stewardship</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">❤️</div>
+                    <h4>Community</h4>
+                    <p>Giving back to communities through various initiatives</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-preview">
+        <div class="container">
+            <h2 class="section-title">Latest <span>News & Events</span></h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="images/event.jpg" alt="Coca-Cola Event">
+                    <div class="news-content">
+                        <div class="news-date">June 15, 2024</div>
+                        <h4>Summer Marketing Campaign Launch</h4>
+                        <p>Coca-Cola launches its biggest summer campaign yet, bringing people together through shared moments of refreshment.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <img src="images/rnd-lab.jpg" alt="R&D Laboratory">
+                    <div class="news-content">
+                        <div class="news-date">May 28, 2024</div>
+                        <h4>New Innovation Center Opens</h4>
+                        <p>Our state-of-the-art research facility is now operational, accelerating our beverage innovation pipeline.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <img src="images/production.jpg" alt="Sustainable Production">
+                    <div class="news-content">
+                        <div class="news-date">May 10, 2024</div>
+                        <h4>Sustainability Milestone Achieved</h4>
+                        <p>We've reached 100% recyclable packaging in 30+ markets, moving closer to our World Without Waste vision.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>About Coca-Cola</h4>
+                <p>The Coca-Cola Company is a total beverage company with products sold in more than 200 countries and territories. Our purpose is to refresh the world and make a difference.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="news.html">News</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="service.html">Customer Service</a></li>
+                    <li><a href="service.html">FAQ</a></li>
+                    <li><a href="service.html">Contact Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 The Coca-Cola Company. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

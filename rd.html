@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research & Development | The Coca-Cola Company</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; }
+        header { background-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 28px; font-weight: bold; color: #F40009; text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { text-decoration: none; color: #333; font-weight: 500; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: #F40009; }
+        .page-header { background: linear-gradient(135deg, #F40009 0%, #B80000 100%); color: white; padding: 100px 20px; text-align: center; }
+        .page-header h1 { font-size: 48px; margin-bottom: 15px; }
+        .page-header p { font-size: 20px; opacity: 0.9; }
+        section { padding: 80px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 36px; margin-bottom: 50px; color: #1a1a1a; }
+        .section-title span { color: #F40009; }
+        .rd-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 60px; }
+        .rd-image img { width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .rd-text h3 { font-size: 32px; margin-bottom: 20px; color: #1a1a1a; }
+        .rd-text p { margin-bottom: 15px; color: #666; }
+        .focus-areas { background-color: #f9f9f9; }
+        .areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .area-card { background: white; padding: 40px 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .area-card:hover { transform: translateY(-10px); }
+        .area-icon { font-size: 50px; margin-bottom: 20px; }
+        .area-card h4 { font-size: 22px; margin-bottom: 15px; color: #1a1a1a; }
+        .area-card p { color: #666; font-size: 14px; }
+        .innovation-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; margin-top: 50px; }
+        .stat-item { padding: 30px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .stat-number { font-size: 42px; font-weight: bold; color: #F40009; margin-bottom: 10px; }
+        .stat-label { font-size: 14px; color: #666; }
+        .labs-section { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .labs-text h3 { font-size: 32px; margin-bottom: 20px; color: #1a1a1a; }
+        .labs-text p { margin-bottom: 15px; color: #666; }
+        .labs-list { list-style: none; margin-top: 20px; }
+        .labs-list li { padding: 12px 0; padding-left: 30px; position: relative; color: #555; }
+        .labs-list li::before { content: '🔬'; position: absolute; left: 0; }
+        .sustainability-rd { background-color: #1a1a1a; color: white; }
+        .sustainability-rd .section-title { color: white; }
+        .sustain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .sustain-card { padding: 40px 30px; background: #333; border-radius: 15px; text-align: center; }
+        .sustain-icon { font-size: 50px; margin-bottom: 20px; }
+        .sustain-card h4 { font-size: 20px; margin-bottom: 15px; color: #F40009; }
+        .sustain-card p { color: #aaa; font-size: 14px; }
+        footer { background-color: #1a1a1a; color: white; padding: 60px 20px 30px; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 18px; margin-bottom: 25px; color: #F40009; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #aaa; text-decoration: none; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: #F40009; }
+        .footer-col p { color: #aaa; font-size: 14px; line-height: 1.8; }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 30px; border-top: 1px solid #333; text-align: center; color: #666; font-size: 14px; }
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 32px; }
+            .rd-intro, .areas-grid, .innovation-stats, .labs-section, .sustain-grid, .footer-grid { grid-template-columns: 1fr; }
+            nav ul { gap: 15px; font-size: 14px; }
+            .section-title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Coca-Cola</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Our Products</a></li>
+                    <li><a href="about.html">Company Profile</a></li>
+                    <li><a href="rd.html" class="active">R&D</a></li>
+                    <li><a href="service.html">After-sale Service</a></li>
+                    <li><a href="news.html">News & Events</a></li>
+                    <li><a href="careers.html">Join Us</a></li>
+                    <li><a href="team.html">Our Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>Research & Development</h1>
+        <p>Innovating the future of beverages through science and creativity</p>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="rd-intro">
+                <div class="rd-image">
+                    <img src="images/rnd-lab.jpg" alt="R&D Laboratory">
+                </div>
+                <div class="rd-text">
+                    <h3>Driving Innovation Forward</h3>
+                    <p>At Coca-Cola, our Research & Development team is dedicated to creating the beverages of tomorrow. We combine cutting-edge science with consumer insights to deliver innovative products that meet evolving tastes and preferences.</p>
+                    <p>Our global network of research facilities brings together scientists, nutritionists, flavor experts, and packaging engineers to push the boundaries of what's possible in the beverage industry.</p>
+                    <p>From developing new flavor profiles to creating sustainable packaging solutions, our R&D efforts are at the heart of our company's commitment to refresh the world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="focus-areas">
+        <div class="container">
+            <h2 class="section-title">Our Research <span>Focus Areas</span></h2>
+            <div class="areas-grid">
+                <div class="area-card">
+                    <div class="area-icon">🧪</div>
+                    <h4>Product Innovation</h4>
+                    <p>Developing new beverages, flavor combinations, and formulations that delight consumers and meet their changing needs.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">🥗</div>
+                    <h4>Nutrition & Health</h4>
+                    <p>Creating healthier beverage options with reduced sugar, natural ingredients, and added nutritional benefits.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">♻️</div>
+                    <h4>Sustainable Packaging</h4>
+                    <p>Innovating packaging solutions that reduce environmental impact while maintaining product quality and safety.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">🔬</div>
+                    <h4>Food Science</h4>
+                    <p>Advancing beverage science through research in flavor chemistry, preservation, and sensory science.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">💧</div>
+                    <h4>Water Technology</h4>
+                    <p>Developing water treatment and purification technologies to ensure the highest quality in every product.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon">🤖</div>
+                    <h4>Smart Manufacturing</h4>
+                    <p>Leveraging AI and automation to optimize production processes and improve efficiency across our supply chain.</p>
+                </div>
+            </div>
+            <div class="innovation-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1,000+</div>
+                    <div class="stat-label">R&D Professionals</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Global R&D Centers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Patents Filed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">New Products Yearly</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="labs-section">
+                <div class="labs-text">
+                    <h3>Global Innovation Centers</h3>
+                    <p>Our state-of-the-art research facilities are strategically located around the world to tap into local expertise and understand regional consumer preferences.</p>
+                    <p>Each center specializes in different aspects of beverage innovation, from flavor development to packaging technology, working together as one global R&D community.</p>
+                    <ul class="labs-list">
+                        <li>Global R&D Center - Atlanta, USA</li>
+                        <li>Asia Pacific Innovation & Technology Center - Shanghai, China</li>
+                        <li>European R&D Center - Brussels, Belgium</li>
+                        <li>Latin America Research Center - Sao Paulo, Brazil</li>
+                        <li>Packaging Innovation Lab - Atlanta, USA</li>
+                        <li>Sensory Science Center - Reading, UK</li>
+                    </ul>
+                </div>
+                <div class="rd-image">
+                    <img src="images/factory-worker.jpg" alt="Quality Control Lab">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sustainability-rd">
+        <div class="container">
+            <h2 class="section-title">Sustainability Through <span>Innovation</span></h2>
+            <div class="sustain-grid">
+                <div class="sustain-card">
+                    <div class="sustain-icon">🥤</div>
+                    <h4>100% Recyclable Packaging</h4>
+                    <p>Our R&D teams are working to make all our packaging 100% recyclable by 2030, developing new materials and designs.</p>
+                </div>
+                <div class="sustain-card">
+                    <div class="sustain-icon">🌿</div>
+                    <h4>Plant-Based Materials</h4>
+                    <p>Exploring plant-based and biodegradable packaging alternatives to reduce our environmental footprint.</p>
+                </div>
+                <div class="sustain-card">
+                    <div class="sustain-icon">💧</div>
+                    <h4>Water Stewardship</h4>
+                    <p>Developing water-efficient manufacturing processes and technologies to reduce water usage across our operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>About Coca-Cola</h4>
+                <p>The Coca-Cola Company is a total beverage company with products sold in more than 200 countries and territories. Our purpose is to refresh the world and make a difference.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="news.html">News</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="service.html">Customer Service</a></li>
+                    <li><a href="service.html">FAQ</a></li>
+                    <li><a href="service.html">Contact Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 The Coca-Cola Company. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
